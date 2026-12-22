@@ -1,4 +1,4 @@
-:root{--ground:#DDE6DD;--line:#A9BBAE;--hover:#D0DCD1;--ink:#1D2F38;--soft:#3F5358;--panel:#1D2F38;--on:#E6EDE6}
+:root{--ground:#DDE6DD;--line:#A9BBAE;--hover:#D0DCD1;--ink:#1D2F38;--soft:#3F5358;--panel:#F1F5EE;--on:#F1F5EE}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
 body{background:var(--ground);color:var(--ink);font:400 18px/1.55 Vollkorn,Georgia,serif;font-variant-numeric:lining-nums}
@@ -42,8 +42,8 @@ h2{font-size:clamp(1.75rem,2.5vw,2.2rem);line-height:1.15}
 .tea .about{grid-column:1/2;grid-row:2;color:var(--soft);line-height:1.42;max-width:34em;text-wrap:pretty}
 .tea .from{color:var(--ink)}
 .tea:hover{background:var(--hover)}
-.tea:has(:checked){background:var(--panel);color:var(--on);border-color:var(--panel)}
-.tea:has(:checked) :is(.about,.from){color:var(--on)}
+.tea:has(:checked){background:var(--panel);box-shadow:inset 0 -6px var(--cup)}
+.tea:has(:checked) .about{color:var(--ink)}
 .tea:has(:focus-visible){outline:3px solid var(--ink);outline-offset:3px;position:relative;z-index:1}
 .fine{margin-top:18px;color:var(--soft)}
 
@@ -64,7 +64,7 @@ footer{margin-top:clamp(56px,8vw,104px);padding:22px 0 48px;border-top:2px solid
 footer p{max-width:44em}
 
 /* timer: a full-height panel beside the list, a bar along the bottom on phones */
-.timer{position:sticky;top:0;height:100vh;height:100dvh;background:var(--panel);color:var(--on);display:grid;grid-template-rows:minmax(0,1fr) 44px auto auto auto auto}
+.timer{position:sticky;top:0;height:100vh;height:100dvh;background:var(--panel);display:grid;grid-template-rows:minmax(0,1fr) 44px auto auto auto auto}
 .timer>:not(img,.cup){margin-inline:clamp(24px,2.4vw,40px)}
 .timer>img{height:100%;object-fit:cover;object-position:35% 46%}
 .cup{background:#E9EFE9;overflow:hidden}
@@ -73,11 +73,12 @@ footer p{max-width:44em}
 .timer h2{font-size:clamp(1.75rem,2.5vw,2.2rem)}
 .clock{font-size:clamp(5rem,9.4vw,8.6rem);font-weight:500;line-height:1;letter-spacing:-.03em;font-variant-numeric:lining-nums tabular-nums;margin-top:6px}
 .ctrl{display:flex;gap:12px;padding-top:12px}
-button{font:600 1.2rem/1 Vollkorn,Georgia,serif;min-height:54px;padding:4px 30px 2px;border:0;border-radius:0;background:var(--on);color:var(--ink);cursor:pointer}
-button:hover{background:#fff}
-#t-reset{background:none;color:var(--on);box-shadow:inset 0 0 0 1px var(--on)}
-#t-reset[hidden]{display:none}
-.timer :focus-visible{outline-color:var(--on)}
+button{font:600 1.2rem/1 Vollkorn,Georgia,serif;min-height:54px;padding:4px 30px 2px;border:0;border-radius:0;background:var(--ink);color:var(--on);cursor:pointer}
+@media (hover:hover){button:hover{background:#33505C}.reset:hover{background:#DDE6DD}}
+.reset{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.reset[hidden]{display:none}
+.look,.brew:not([open]),.fill,.line{display:none}
+.teas{display:contents}
 .msg{min-height:3.4em;padding:12px 0 14px}
 
 @media (max-width:999px){
@@ -88,31 +89,133 @@ button:hover{background:#fff}
   .intro{margin:14px 0 0}
   .jump{margin-top:12px}
   .group{padding-top:20px}
-  .timer{position:fixed;inset:auto 0 0;height:auto;z-index:5;grid-template:"cup cup cup" 10px "what clock ctrl" auto "msg msg msg" auto/minmax(0,1fr) auto auto;column-gap:14px;align-items:center;padding-bottom:env(safe-area-inset-bottom)}
-  .timer>img{display:none}
+  button,a,.tea{-webkit-tap-highlight-color:transparent}
+  button:active{background:#33505C}
+  .reset:active{background:#CBD8CD}
+
+  /* the timer as a light bar: cup, tea, minutes, start */
+  .timer{position:fixed;inset:auto 0 0;height:auto;z-index:5;grid-template:"look what clock ctrl" 76px "msg msg msg msg" auto/auto minmax(0,1fr) auto auto;column-gap:12px;align-items:center;padding:0 20px env(safe-area-inset-bottom) 14px;border-top:1px solid var(--ink);transition:transform .35s cubic-bezier(.2,.8,.3,1)}
+  .timer>img,.cup{display:none}
   .timer>:not(img,.cup){margin-inline:0}
-  .cup{grid-area:cup;align-self:stretch}
-  .what{grid-area:what;padding:9px 0 9px 20px}
-  .timer h2{font-size:1.25rem;line-height:1.15}
-  .what p{font-size:1rem;line-height:1.3}
-  .clock{grid-area:clock;font-size:2.3rem;margin:0}
-  .ctrl{grid-area:ctrl;padding:0 20px 0 0}
-  .ctrl button{padding-inline:20px}
-  .msg{grid-area:msg;min-height:0;padding:0 20px 10px}
+  .look{display:block;grid-area:look;width:76px;min-height:0;height:76px;padding:0;background:none!important}
+  .look .bowl{margin-top:4px}
+  .look:active .bowl{transform:scale(.94)}
+  .what{grid-area:what;padding:0}
+  .timer h2{font-size:1.2rem;line-height:1.1}
+  .what p{font-size:1rem;line-height:1.3;color:var(--soft)}
+  .what p span{display:none}
+  .timer .clock{grid-area:clock;font-size:2.1rem;margin:0}
+  .timer .ctrl{grid-area:ctrl;padding:0;gap:8px}
+  .timer .ctrl button{padding-inline:18px;min-height:52px}
+  .timer .reset{display:none}
+  .msg{grid-area:msg;min-height:0;padding:0 0 12px 6px}
   .msg:empty{display:none}
+  .at-hours .timer:has([data-t=reset][hidden]){transform:translateY(110%)}
+
+  /* white bowl from cup.jpg with an opening where the tea is; the colour sits behind it */
+  .bowl{position:relative;display:block;aspect-ratio:790/670;width:100%;transition:transform .15s}
+  .bowl>img{position:relative;height:auto}
+  .bowl .water,.tea-c{position:absolute;left:7%;top:6%;width:86%;height:54%;border-radius:50%;background:#DEE7E4}
+  .tea-c{background:var(--cup);transition:opacity .8s linear}
+
+  .brew[open]{position:fixed;inset:0;width:100%;max-width:none;height:100%;height:100dvh;max-height:none;margin:0;border:0;overflow:hidden;background:#CDDAD0;color:var(--ink);display:flex;flex-direction:column;align-items:center;text-align:center;padding:max(6px,env(safe-area-inset-top)) 20px max(20px,env(safe-area-inset-bottom));transition:transform .24s ease-out;animation:up .34s cubic-bezier(.2,.8,.3,1);touch-action:none;overscroll-behavior:contain}
+  .brew::backdrop{background:#CDDAD0}
+  .brew>*{position:relative}
+  .brew .tint{position:absolute;inset:0;background:var(--cup);opacity:0;transition:opacity .8s linear}
+  .brew .shut{align-self:flex-start;min-height:48px;padding:2px 0 0;background:none;color:var(--ink);font-weight:400;font-size:1.1rem;text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+  .brew h2{font-size:clamp(2rem,10vw,2.8rem);line-height:1.05;margin-top:min(4svh,30px)}
+  .brew p{font-size:1.1rem}
+  .brew .stage{flex:1;min-height:0;width:100%;display:flex;align-items:flex-end;justify-content:center;container-type:size}
+  .brew .bowl{width:min(88cqw,96cqh)}
+  .brew .clock{font-size:clamp(5rem,26vw,7.4rem);margin-top:min(2svh,14px)}
+  .brew .msg{display:block;min-height:3.6em;line-height:1.35;padding:4px 0 8px;max-width:19em}
+  .brew .ctrl{width:100%;padding:0}
+  .brew .ctrl button{flex:1;min-height:60px;font-size:1.25rem}
+  .brew .reset{flex:0 1 34%!important}
+  .steam{position:absolute;left:14%;bottom:42%;width:72%;opacity:0;transition:opacity 2.6s;pointer-events:none}
+  .steam img{height:auto;animation:steam 7s linear infinite;animation-play-state:paused}
+  .steam img+img{position:absolute;inset:0;animation-name:steam2;animation-delay:-3.5s}
+  .hot .steam{opacity:1}
+  .hot .steam img{animation-play-state:running}
+  .ready .steam{opacity:0}
+  .ring{position:absolute;left:28%;top:33%;width:46%;height:21%;border:2px solid #fff;border-radius:50%;opacity:0}
+  .hot .ring{animation:ring 2.4s ease-out both}
+  .ready .ring{animation:ring2 3.2s ease-out both}
+  .ring+.ring{animation-delay:.5s!important}
+  html:has(.brew[open]){overflow:hidden}
 }
-@media (max-width:560px){
-  .jump{gap:0 6px;justify-content:space-between}
-  .jump a{font-size:1.05rem}
-  .ghead{grid-template-columns:repeat(4,1fr)}
-  .ghead h2{grid-column:1/-1}
-  .tea{grid-template-columns:repeat(4,1fr);row-gap:2px}
-  .tea .name,.tea .about{grid-column:1/-1;grid-row:auto}
-  .tea .n{padding-top:5px}
-  .n{text-align:left}
-  .sit,.hours{grid-template-columns:1fr}
-  .sit img{aspect-ratio:1}
-  .timer:has(#t-reset:not([hidden])) .what p{display:none}
-  #t-reset{padding-inline:14px}
+@media (max-width:999px) and (max-height:500px){
+  .brew[open]{display:grid;grid-template:"shut shut" 48px "stage name" auto "stage how" auto "stage clock" minmax(0,1fr) "stage msg" auto "stage ctrl" auto/minmax(0,1fr) minmax(0,1fr);column-gap:24px;justify-items:center}
+  .brew .stage{grid-area:stage;height:100%}
+  .brew h2{margin-top:0;font-size:2rem}
+  .brew .clock{font-size:4.6rem;margin:0;align-self:center}
+  .brew .msg{min-height:2.8em;padding:0 0 6px}
+  .brew .ctrl button{min-height:52px}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@keyframes up{from{transform:translateY(100%)}}
+@keyframes steam{0%{opacity:0;transform:translateY(16%) scale(.86,.8)}28%{opacity:1}100%{opacity:0;transform:translateY(-24%) scale(1.16,1.2)}}
+@keyframes steam2{0%{opacity:0;transform:translateY(16%) scale(-.86,.8)}28%{opacity:1}100%{opacity:0;transform:translateY(-24%) scale(-1.16,1.2)}}
+@keyframes ring{0%{opacity:.9;transform:scale(.15)}100%{opacity:0;transform:scale(1.35)}}
+@keyframes ring2{0%{opacity:.8;transform:scale(.15)}100%{opacity:0;transform:scale(1.35)}}
+
+@media (max-width:700px){
+  html{scroll-padding-top:64px}
+  .main{display:flex;flex-direction:column;padding:0 20px 44px}
+  .top,main{display:contents}
+  .main>*,main>*{order:1}
+  .brand{order:-9;padding-top:max(10px,env(safe-area-inset-top));font-size:1.35rem}
+  h1{order:-8;font-size:clamp(2.2rem,11vw,3rem);line-height:1.02;max-width:none;margin-top:6px;text-wrap:wrap}
+  h1 span{white-space:nowrap}
+  h1 span+span{display:block}
+  .phone{order:-7;margin:16px -20px 0;height:clamp(260px,calc(100svh - 138px - 34vw),640px);aspect-ratio:auto;object-position:50% 12%}
+  .intro{order:-6;margin:22px 0 0;font-size:1.15rem}
+  .top nav{order:-5;gap:0 22px;margin-top:6px}
+
+  .jump{margin:22px -20px 0;padding:0 14px;gap:0;justify-content:space-between;flex-wrap:nowrap;border-bottom:1px solid var(--ink)}
+  .jump a{font-size:clamp(.94rem,4.5vw,1.1rem);min-height:52px;padding:0 6px;justify-content:center}
+  .jump a[aria-current]{font-weight:600}
+  .jump a:active{background:var(--hover)}
+  .line{display:block;position:absolute;left:0;bottom:-1px;width:100px;height:4px;background:var(--ink);transform-origin:0 0}
+
+  .teas{display:block}
+  .list{display:flex;margin:0 -20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+  .list>.wide{display:none}
+  .group{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;padding:22px 20px 0;display:flex;flex-direction:column}
+  .ghead{display:block;margin:0 -20px;padding:0 20px 12px}
+  .ghead .n{display:none}
+  .tea{position:relative;margin:0 -20px;padding:13px 20px 15px;grid-template-columns:auto minmax(0,1fr) auto auto;column-gap:0}
+  .tea .name{grid-area:1/1/2/3;font-size:1.4rem}
+  .tea .about{grid-area:3/1/4/-1;margin-top:5px;font-size:1.05rem}
+  .tea .n{font-size:1.25rem;padding:0}
+  .tea :is(.pot,.bag){font-weight:600;min-width:46px;margin-left:16px;grid-area:1/3/3/4}
+  .tea .bag{grid-column:4}
+  .tea :is(.pot,.bag)::after{display:block;font-size:1rem;font-weight:400;color:var(--soft);line-height:1.3;content:"a pot"}
+  .tea .bag::after{content:"50 g"}
+  .tea :is(.water,.time){grid-area:2/1;font-size:1rem;text-align:left;color:var(--soft);line-height:1.3}
+  .tea .time{grid-column:2;padding-left:.3em}
+  .tea .time::before{content:"for "}
+  .tea:active{background:var(--hover)}
+  .fill{display:block;flex:1 1 0;min-height:0;object-fit:cover}
+  .group .fill{margin:0 -20px;width:calc(100% + 40px)}
+  #dark .fill{object-position:50% 72%}
+  .fine{margin-top:16px}
+
+  .after{padding-top:64px}
+  .sit,.hours{grid-template-columns:minmax(0,1fr)}
+  .sit>img{content:url(img/table.jpg);aspect-ratio:3/2;width:100vw;max-width:none;margin-left:-20px}
+  .sit .fill{width:100vw;max-width:none;margin:30px 0 0 -20px;aspect-ratio:3/2}
+  .sit td{text-align:right}
+  .hours table{font-variant-numeric:lining-nums tabular-nums}
+  .hours td{text-align:right}
+  .hours>img{width:100vw;max-width:none;margin-left:-20px;aspect-ratio:4/5}
+  footer{order:9}
+}
+@media (max-width:365px){
+  .timer{column-gap:8px;padding-left:10px;padding-right:14px}
+  .look{width:62px}
+  .look .bowl{margin-top:10px}
+  .timer h2{font-size:1.1rem}
+  .timer .clock{font-size:1.75rem}
+  .timer .ctrl button{padding-inline:13px;font-size:1.1rem}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.brew,.steam img,.ring{animation:none!important}.timer,.brew,.bowl{transition:none!important}.hot .steam img{opacity:.8}.ready .steam img{opacity:0}}

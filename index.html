@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kettle &amp; Leaf, loose-leaf tea by the pot or by weight (fictional demo)</title>
 <meta name="description" content="Demo website for a fictional tea shop: 23 loose-leaf teas with origin, water temperature, steeping time and sample prices, plus a brewing timer. Not a real business.">
 <meta name="robots" content="noindex">
@@ -10,7 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vollkorn:wght@400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <a class="skip" href="#list">Skip to the tea list</a>
@@ -22,11 +23,12 @@
   </header>
 
   <main>
-    <h1>Loose-leaf tea, by the pot or by weight</h1>
+    <h1>Loose-leaf tea, <span>by the pot</span> <span>or by weight</span></h1>
     <p class="intro">We keep 23 teas. Drink a pot here, or have 50 g weighed out to take home. Pick one and the timer counts down its first pot.</p>
     <img class="wide phone" src="img/hero.jpg" alt="Hot water poured from a dark clay jug into small white cups, steam rising" width="1400" height="2100" fetchpriority="high">
 
-    <nav class="jump" aria-label="Kinds of tea"><a href="#green">Green</a><a href="#white">White</a><a href="#oolong">Oolong</a><a href="#black">Black</a><a href="#dark">Dark</a><a href="#herbal">Herbal</a></nav>
+    <div class="teas">
+    <nav class="jump" aria-label="Kinds of tea"><a href="#green">Green</a><a href="#white">White</a><a href="#oolong">Oolong</a><a href="#black">Black</a><a href="#dark">Dark</a><a href="#herbal">Herbal</a><i class="line" aria-hidden="true"></i></nav>
 
     <fieldset class="list" id="list">
       <legend class="sr">Tea list. Choose a tea to set the timer.</legend>
@@ -78,6 +80,7 @@
           <span class="about"><span class="from">Fuding, China.</span> Buds with the first two leaves. Fuller than Silver Needle and half the price.</span>
           <span class="n water">85 °C</span><span class="n time">4:00</span><span class="n pot">$8</span><span class="n bag">$14</span>
         </label>
+        <img class="fill" src="img/cup.jpg" alt="A white porcelain bowl of golden tea on a dark cloth" width="1100" height="1375" loading="lazy">
       </section>
       <section class="group" id="oolong" aria-labelledby="oolong-h">
         <div class="ghead"><h2 id="oolong-h">Oolong</h2><span class="n" aria-hidden="true">Water</span><span class="n" aria-hidden="true">Time</span><span class="n" aria-hidden="true">Pot</span><span class="n" aria-hidden="true">50 g</span></div>
@@ -160,6 +163,7 @@
           <span class="about"><span class="from">Guangxi, China.</span> Aged in baskets. Softer than pu-erh, with a sweet, woody end.</span>
           <span class="n water">100 °C</span><span class="n time">3:00</span><span class="n pot">$9</span><span class="n bag">$15</span>
         </label>
+        <img class="fill" src="img/teapot.jpg" alt="A small brown clay teapot and a white cup on an old wooden stool" width="1100" height="1944" loading="lazy">
       </section>
       <section class="group" id="herbal" aria-labelledby="herbal-h">
         <div class="ghead"><h2 id="herbal-h">Herbal, no caffeine</h2><span class="n" aria-hidden="true">Water</span><span class="n" aria-hidden="true">Time</span><span class="n" aria-hidden="true">Pot</span><span class="n" aria-hidden="true">50 g</span></div>
@@ -187,8 +191,10 @@
           <span class="about"><span class="from">Hokkaido, Japan.</span> Roasted grain that tastes like toast. Not for anyone with a buckwheat allergy.</span>
           <span class="n water">100 °C</span><span class="n time">5:00</span><span class="n pot">$6</span><span class="n bag">$8</span>
         </label>
+        <img class="fill" src="img/dried.jpg" alt="Spoons of chamomile and other dried herbs and leaves on pale stone" width="1100" height="1650" loading="lazy">
       </section>
     </fieldset>
+    </div>
     <p class="fine">Prices are samples for this demo. A pot is 500 ml. Times are for the first pot; add half a minute for each refill.</p>
 
     <section class="after" id="sitting-in">
@@ -199,6 +205,7 @@
           <p>There are five tables and a long one by the window. You order at the counter, we bring the pot with the leaves already in it and a jug of hot water at the right temperature for that tea.</p>
           <p>The jug gets refilled as often as you ask. Oolongs and dark teas are worth a second and third pot from the same leaves, so please don’t let us clear them too early.</p>
           <p>You can bring a cake from somewhere else. We only ask that nobody brings coffee, because the whole room ends up smelling of it.</p>
+          <img class="fill" src="img/cups.jpg" alt="Five glass cups of amber oolong on dark saucers beside a clay pot and a glass jug" width="1100" height="734" loading="lazy">
           <h2 id="cooler">Cooler water without a thermometer</h2>
           <p>Mix boiling water with tap water at about 20&nbsp;°C, then pour it on the leaves.</p>
           <table>
@@ -232,19 +239,35 @@
 
 <aside class="timer" aria-label="Brewing timer">
   <img src="img/hero.jpg" alt="" width="1400" height="2100">
-  <div class="cup" aria-hidden="true"><i></i></div>
+  <div class="cup" aria-hidden="true"><i data-t="tea"></i></div>
+  <button type="button" class="look" id="t-look" aria-label="Show the cup"><span class="bowl" aria-hidden="true"><i class="water"></i><i class="tea-c" data-t="tea"></i><img src="img/bowl.webp" alt="" width="790" height="670"></span></button>
   <div class="what">
-    <h2 id="t-name">Sencha</h2>
-    <p id="t-how">3 g of leaf, 250 ml of water at 75 °C</p>
+    <h2 data-t="name">Sencha</h2>
+    <p data-t="how"></p>
   </div>
-  <p class="clock" id="t-clock" role="timer">1:30</p>
+  <p class="clock" data-t="clock" role="timer">1:30</p>
   <div class="ctrl">
-    <button type="button" id="t-start">Start</button>
-    <button type="button" id="t-reset" hidden>Reset</button>
+    <button type="button" data-t="start">Start</button>
+    <button type="button" data-t="reset" class="reset" hidden>Reset</button>
   </div>
-  <p class="msg" id="t-msg" role="status"></p>
+  <p class="msg" data-t="msg" role="status"></p>
 </aside>
+
+<!-- phones: the same timer, full screen, with the cup -->
+<dialog class="brew" id="brew" aria-label="Brewing timer">
+  <i class="tint" data-t="tint"></i>
+  <button type="button" class="shut" id="b-shut">Back to the tea list</button>
+  <h2 data-t="name">Sencha</h2>
+  <p data-t="how"></p>
+  <div class="stage"><span class="bowl" aria-hidden="true"><i class="water"></i><i class="tea-c" data-t="tea"></i><i class="ring"></i><i class="ring"></i><img src="img/bowl.webp" alt="" width="790" height="670"><span class="steam"><img src="img/steam.webp" alt="" width="440" height="460"><img src="img/steam.webp" alt="" width="440" height="460"></span></span></div>
+  <p class="clock" data-t="clock" role="timer">1:30</p>
+  <p class="msg" data-t="msg"></p>
+  <div class="ctrl">
+    <button type="button" data-t="start">Start</button>
+    <button type="button" data-t="reset" class="reset" hidden>Reset</button>
+  </div>
+</dialog>
 </div>
-<script src="timer.js?v=2"></script>
+<script src="timer.js?v=3"></script>
 </body>
 </html>

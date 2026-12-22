@@ -13,4 +13,6 @@ table.jpg   / @oriento            / https://unsplash.com/photos/dPUWgZLsOk8
 cups.jpg    / @oriento            / https://unsplash.com/photos/MCN7xTTeAkw
 teapot.jpg  / @oriento            / https://unsplash.com/photos/9kk22G44kvg
 
+bowl.webp (the white cup in the timer) is cut out of cup.jpg; steam.webp is the steam from hero.jpg. No generated images.
+
 Fonts: Vollkorn (SIL Open Font License, via Google Fonts)
