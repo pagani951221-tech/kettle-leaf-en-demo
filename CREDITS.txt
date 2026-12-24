@@ -18,3 +18,13 @@ table.jpg   / @oriento            / https://unsplash.com/photos/dPUWgZLsOk8
 cups.jpg    / @oriento            / https://unsplash.com/photos/MCN7xTTeAkw
 teapot.jpg  / @oriento            / https://unsplash.com/photos/9kk22G44kvg
 bowl.webp is cut out of cup.jpg; steam.webp is the steam from hero.jpg.
+
+Photo version (s-photo.html), photographs in ph/: Unsplash, Unsplash License (https://unsplash.com/license), downloaded 2026-12-24
+cups   / @oriento            / https://unsplash.com/photos/MCN7xTTeAkw
+table  / @oriento            / https://unsplash.com/photos/dPUWgZLsOk8
+teapot / @oriento            / https://unsplash.com/photos/9kk22G44kvg
+dried  / @stri_khedonia      / https://unsplash.com/photos/xdD-x2Y2SPI
+rolled / @aligrapher         / https://unsplash.com/photos/mumpl9-D7Uc
+hero   / @oriento            / https://unsplash.com/photos/gy_DN08336U
+leaf   / @aniketh_kanukurthi / https://unsplash.com/photos/QaOr6nxikUM
+They are cropped; plain backgrounds are widened, and some subjects are also used as a cut-out in front of the words. No AI-generated images.

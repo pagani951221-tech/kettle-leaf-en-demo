@@ -1,0 +1,53 @@
+/* photo version, shared. --n = number of pictures less one; --bh = height of the panel at the bottom, 0px = words lie on the picture */
+.photo .pv{position:relative;overflow:clip;padding:0;margin:0;height:calc(100vh + var(--n)*64vh);height:calc(100svh + var(--n)*64svh);display:flex;flex-direction:column}
+/* 60px more than the screen: no gap when the phone hides its address bar; the margin keeps it in place at the last picture */
+.pw{position:sticky;top:0;flex:none;margin-bottom:-60px;height:calc(100vh - var(--bh,0px) + 60px);height:calc(100svh - var(--bh,0px) + 60px);overflow:clip;container-type:size;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.photo .skip{position:absolute;left:-999px}.photo .skip:focus{left:8px;top:8px;z-index:30;padding:12px 16px;background:#fff;color:#111}
+.ps{position:absolute;inset:0;overflow:hidden;visibility:hidden;isolation:isolate;background:var(--w,#999)}.ps.on{visibility:visible}
+.ps img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;color:transparent;-webkit-user-drag:none}
+.cut{pointer-events:none}
+/* words: place and size in cqw/cqh, the m ones for phones; --b counts from the visible lower edge */
+.pt{position:absolute;margin:0;color:var(--k,#fff);white-space:nowrap;left:var(--x,auto);right:var(--r,auto);top:var(--y,auto);bottom:calc(var(--b,auto) + 60px);font-size:var(--s)}.pt span{display:block}
+.fx{position:absolute;inset:0;z-index:3;pointer-events:none}.fx .fxl{position:absolute;overflow:hidden;will-change:transform}.fx .fxh{position:absolute;inset:0;will-change:transform}
+.pb{position:sticky;bottom:0;z-index:5;margin-top:auto;height:var(--bh,0px)}
+.py>*{position:absolute;opacity:0;visibility:hidden;transition:opacity .18s,visibility 0s .18s}.py>.on{opacity:1;visibility:visible;transition:opacity .45s .3s}
+.pn{display:flex}.pn button{min-width:44px;min-height:44px;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer}
+/* the strip that leads to the other version */
+.ver{display:flex;align-items:center;gap:2px;height:44px;border-radius:0;padding:0 var(--vg,20px);background:var(--vb,#fff);color:var(--vk,#222);font-size:15px;line-height:1}
+/* many sites hide their nav links on phones; this strip must stay */
+.photo nav.ver a{display:inline-flex}.ver span{margin-right:auto}.ver a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;color:inherit;text-decoration:none}.ver a:last-child{margin-right:-10px}.ver a[aria-current]{font-weight:var(--vw,600);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}.ver a:hover{text-decoration:underline;text-underline-offset:7px}
+@media(max-aspect-ratio:1/1){.photo .pv{height:calc(100vh + var(--n)*70vh);height:calc(100svh + var(--n)*70svh)}.pt{left:var(--mx,auto);right:var(--mr,auto);top:var(--my,auto);bottom:calc(var(--mb,auto) + 60px);font-size:var(--ms)}}
+/* tablets held upright, and phones held sideways: the same words, smaller */
+@media(max-aspect-ratio:1/1) and (min-width:600px){.pt{font-size:calc(var(--ms)*.76)}}
+@media(max-height:520px) and (min-aspect-ratio:1/1){.pt{font-size:calc(var(--s)*.68)}.ps:first-child .pt{top:max(var(--y),68px)}}
+
+/* ── Kettle & Leaf: photos */
+body{--vb:var(--ground);--vk:var(--ink);--vg:var(--pad)}
+.photo header{top:44px;color:var(--hk)}.photo .brand small{color:inherit}
+.photo header .btn{color:var(--on)}
+/* everything stands in the middle, like on a tea tin */
+.pt{left:0;right:0;text-align:center;font-weight:600;letter-spacing:-.035em;line-height:.96}
+.pot{left:var(--x)}
+.mist::after{content:"";position:absolute;inset:0;background:radial-gradient(58% 40% at 50% 42%,rgba(255,255,255,.86),rgba(255,255,255,.66) 45%,transparent);pointer-events:none}
+.dim::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(10,24,16,.62),rgba(10,24,16,.1) 46%,transparent);pointer-events:none}
+.ps .pt{z-index:1}
+.lb{bottom:calc(5svh + 158px);margin:0 auto;width:max-content;padding:12px 26px 9px;background:var(--ground);color:var(--ink);font-size:clamp(1.15rem,1.55cqw,1.7rem);font-weight:400;letter-spacing:0;line-height:1.35}
+/* the buttons are cups, each a little fuller and darker than the one before */
+.cups{position:absolute;left:0;right:0;bottom:5svh;justify-content:center;gap:16px}
+.cups button{position:relative;width:64px;height:60px;transition:transform .35s cubic-bezier(.2,.8,.3,1)}
+.cups button::before{content:"";position:absolute;left:4px;right:4px;top:8px;height:38px;border-radius:5px 5px 28px 28px/5px 5px 34px 34px;background:linear-gradient(105deg,rgba(255,255,255,.5) 16%,transparent 34%),linear-gradient(to top,var(--c) var(--t),#FBFAF5 var(--t));box-shadow:inset 0 0 0 1.5px rgba(29,47,56,.2),0 7px 16px rgba(29,47,56,.28)}
+.cups button::after{content:"";position:absolute;left:21px;right:21px;top:45px;height:6px;border-radius:0 0 4px 4px;background:#EFEDE4;box-shadow:inset 0 0 0 1px rgba(29,47,56,.14),0 4px 8px rgba(29,47,56,.2)}
+.cups [aria-pressed=true]{transform:translateY(-7px) scale(1.26)}
+@media(hover:hover){.cups button:hover{transform:translateY(-4px)}.cups [aria-pressed=true]:hover{transform:translateY(-7px) scale(1.26)}}
+.photo .teas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4vw;align-items:center;padding-top:0;padding-bottom:0;padding-right:0}
+.photo .teas figure{order:2;align-self:stretch;min-height:100vh;position:relative}.photo .teas figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo .tool{width:auto;padding:70px 0}
+@media(min-aspect-ratio:1/1){.photo .sit{color:#fff;background:#141c22}.photo .sit::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(12,18,23,.7),rgba(12,18,23,.4) 40%,transparent 62%)}.photo .sit>div{z-index:2}.i{display:inline!important}}
+@media(max-aspect-ratio:1/1){
+  .pot{left:0}.pot span{display:inline}
+  .lb{left:18px;right:18px;bottom:calc(max(20px,env(safe-area-inset-bottom)) + 142px);width:fit-content;max-width:calc(100% - 36px);padding:12px 16px 9px;font-size:1.2rem;white-space:normal;text-wrap:balance}
+  .cups{bottom:max(20px,env(safe-area-inset-bottom));gap:min(10px,2.4vw)}.cups button{width:58px;height:56px}
+  .photo .teas{display:block;padding:0}.photo .teas figure{min-height:0;height:78vw}.photo .tool{padding:0 var(--pad) 36px;background:none}
+}
+@media(max-height:520px) and (min-aspect-ratio:1/1){.lb{bottom:116px;font-size:1rem;padding:9px 18px 7px}.ps:nth-child(3) .pot:not(.lb){top:5cqh}.cups{bottom:2px}.cups button{transform:scale(.8)}.cups [aria-pressed=true],.cups [aria-pressed=true]:hover{transform:none}}
+@media(max-aspect-ratio:1/1){.photo .sit>div{padding-top:30px}}

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<style>@view-transition{navigation:auto}</style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kettle &amp; Leaf, loose-leaf tea by the pot or by weight (fictional demo)</title>
@@ -23,13 +24,16 @@
 <link rel="preload" as="image" href="img/pot-mid.webp" media="(min-aspect-ratio:575/1000) and (max-aspect-ratio:649/1000) and (max-height:719px)" fetchpriority="high">
 <link rel="preload" as="image" href="img/pot-short.webp" media="(max-aspect-ratio:5749/10000) and (max-height:719px)" fetchpriority="high">
 <link rel="stylesheet" href="style.css?v=6r8">
+<style>body>.ver{--vb:var(--ground);--vk:var(--ink);--vg:var(--pad);display:flex;align-items:center;gap:2px;height:44px;margin:0;border-radius:0;padding:0 var(--vg);background:var(--vb);color:var(--vk);font-size:15px;line-height:1}.ver span{margin-right:auto}body>nav.ver a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;color:inherit;text-decoration:none}body>nav.ver a:last-child{margin-right:-10px}body>nav.ver a:hover{text-decoration:underline;text-underline-offset:7px}body>nav.ver a[aria-current]{font-weight:var(--vw,600);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}div.hd{position:sticky;top:0;z-index:5;height:0}div.hd>header{position:absolute}@media(max-width:1023px),(max-height:520px){[data-sw] body>nav.ver{position:absolute;top:0;right:0;z-index:6;height:var(--hh,60px);background:none}[data-sw] .ver span{display:none}[data-sw] .hd :is(nav,.btn){transition:opacity .2s,visibility .2s}[data-top] .hd :is(nav,.btn){opacity:0;visibility:hidden}}@media(min-width:1023.1px) and (min-height:520.1px){[data-sw] .hero .say{translate:0 -44px}}</style>
+<script>(r=>{const f=()=>r.toggleAttribute('data-top',scrollY<36);r.dataset.sw='';f();addEventListener('scroll',f,{passive:true});addEventListener('DOMContentLoaded',()=>{const v=document.querySelector('.ver'),h=document.querySelector('.hd>header'),g=()=>v.style.setProperty('--hh',h.offsetHeight+'px');g();addEventListener('resize',g)})})(document.documentElement)</script>
 </head>
 <body>
 <a class="skip" href="#teas">Skip to the teas</a>
-<header>
+<nav class="ver" aria-label="Versions of this demo"><span>Fictional demo, two versions</span><a href="./" aria-current="page">3D</a><a href="s-photo.html">Photos</a></nav>
+<div class="hd"><header>
   <p class="brand">Kettle &amp; Leaf <small>Fictional demo</small></p>
   <nav aria-label="Main"><a href="#sitting-in">Sitting in</a><a href="#hours">Opening hours</a><a class="btn" href="#teas">Choose a tea</a></nav>
-</header>
+</header></div>
 
 <main>
   <!-- the teapot: one drawing that stays in place while the page moves past it -->
