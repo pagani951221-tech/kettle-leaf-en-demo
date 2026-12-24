@@ -16,9 +16,13 @@
 <link rel="preload" as="image" href="img/pot.webp" media="(min-aspect-ratio:7/5)" fetchpriority="high">
 <link rel="preload" as="image" href="img/pot-sq.webp" media="(min-aspect-ratio:1/1) and (max-aspect-ratio:1399/1000)" fetchpriority="high">
 <link rel="preload" as="image" href="img/pot-tab.webp" media="(min-aspect-ratio:13/20) and (max-aspect-ratio:999/1000)" fetchpriority="high">
-<link rel="preload" as="image" href="img/pot-tall.webp" media="(max-aspect-ratio:649/1000) and (min-height:720px)" fetchpriority="high">
-<link rel="preload" as="image" href="img/pot-short.webp" media="(max-aspect-ratio:649/1000) and (max-height:719px)" fetchpriority="high">
-<link rel="stylesheet" href="style.css?v=6r6">
+<link rel="preload" as="image" href="img/pot-tall.webp" media="(max-aspect-ratio:5119/10000) and (min-height:720px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/pot-and.webp" media="(min-aspect-ratio:545/1000) and (max-aspect-ratio:5749/10000) and (min-height:720px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/pot-pix.webp" media="(min-aspect-ratio:512/1000) and (max-aspect-ratio:5449/10000) and (min-height:720px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/pot-max.webp" media="(min-aspect-ratio:575/1000) and (max-aspect-ratio:649/1000) and (min-height:720px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/pot-mid.webp" media="(min-aspect-ratio:575/1000) and (max-aspect-ratio:649/1000) and (max-height:719px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/pot-short.webp" media="(max-aspect-ratio:5749/10000) and (max-height:719px)" fetchpriority="high">
+<link rel="stylesheet" href="style.css?v=6r8">
 </head>
 <body>
 <a class="skip" href="#teas">Skip to the teas</a>
@@ -31,7 +35,7 @@
   <!-- the teapot: one drawing that stays in place while the page moves past it -->
   <div class="world">
     <div class="pin"><div class="view">
-      <picture class="poster on" style="--y:55%"><source media="(min-aspect-ratio:1/1) and (max-aspect-ratio:1399/1000)" srcset="img/pot-sq.webp"><source media="(min-aspect-ratio:13/20) and (max-aspect-ratio:999/1000)" srcset="img/pot-tab.webp"><source media="(max-aspect-ratio:649/1000) and (max-height:719px)" srcset="img/pot-short.webp"><source media="(max-aspect-ratio:649/1000)" srcset="img/pot-tall.webp"><img src="img/pot.webp" alt="" width="1980" height="900" fetchpriority="high"></picture>
+      <picture class="poster on" style="--y:55%"><source media="(min-aspect-ratio:1/1) and (max-aspect-ratio:1399/1000)" srcset="img/pot-sq.webp"><source media="(min-aspect-ratio:13/20) and (max-aspect-ratio:999/1000)" srcset="img/pot-tab.webp"><source media="(min-aspect-ratio:575/1000) and (max-aspect-ratio:649/1000) and (max-height:719px)" srcset="img/pot-mid.webp"><source media="(min-aspect-ratio:545/1000) and (max-aspect-ratio:5749/10000) and (min-height:720px)" srcset="img/pot-and.webp"><source media="(min-aspect-ratio:512/1000) and (max-aspect-ratio:5449/10000) and (min-height:720px)" srcset="img/pot-pix.webp"><source media="(min-aspect-ratio:575/1000) and (max-aspect-ratio:649/1000) and (min-height:720px)" srcset="img/pot-max.webp"><source media="(max-aspect-ratio:649/1000) and (max-height:719px)" srcset="img/pot-short.webp"><source media="(max-aspect-ratio:649/1000)" srcset="img/pot-tall.webp"><img src="img/pot.webp" alt="" width="1980" height="900" fetchpriority="high"></picture>
       <canvas id="pot" role="img" aria-label="A clear glass teapot. Tea leaves float, sink and open, and the water turns amber. Drag it sideways to lean the pot and stir the tea."></canvas>
     </div></div>
 

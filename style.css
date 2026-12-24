@@ -163,3 +163,4 @@ footer p{max-width:46em}
 }
 @media (max-width:700px){nav a:not(.btn){display:none}header{gap:12px}.brand{font-size:1.3rem}.brand small{display:block;margin:0;line-height:1.1}}
 @media (max-width:350px){.say{font-size:1.03rem}.tabs button{font-size:.98rem;padding-inline:2px;min-width:44px;justify-content:center}.brew button{padding-inline:12px;font-size:1.05rem}}
+@media (min-aspect-ratio:535/1000) and (max-aspect-ratio:649/1000) and (min-height:720px){h1{font-size:5.1svh}}/* wide phones: the lid of the pot comes up to the headline */
