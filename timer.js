@@ -62,7 +62,7 @@
   KL.at = () => { let i = 0; while (i < 6 && scrollY > ys[i + 1]) i++; const x = Math.min(1, Math.max(0, ((scrollY - ys[i]) / (ys[i + 1] - ys[i]) - .1) / .8)); return i + x * x * (3 - 2 * x); };
   KL.mark = (u, on = true) => {
     const early = !root.classList.contains('ready'), k = SOON.filter((s, i) => u > 1 + i - s).length + (u > 6.45); // k: which still
-    caps.forEach((e, i) => { e.classList.toggle('on', on && (early ? k === i + 1 : u > 1 + i - SOON[i] && u < (i < 2 ? 1.47 : 1.4) + i)); e.classList.toggle('past', u > 1 + i); });
+    caps.forEach((e, i) => { e.classList.toggle('on', on && (early ? k === i + 1 : u > 1 + i - (i === 3 && innerWidth > innerHeight ? .15 : SOON[i]) /* wide: not before the lid has passed */ && u < (i < 2 ? 1.47 : 1.4) + i)); e.classList.toggle('past', u > 1 + i); });
     stills.forEach((e, i) => e.classList.toggle('on', i === k));
     if (!early && Math.abs(u - Math.round(u)) > .1) stills.forEach(e => { e.hidden = true; }); // a reader who moves on must not see the fading still over the moving pot
   };
