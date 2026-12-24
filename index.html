@@ -4,270 +4,153 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kettle &amp; Leaf, loose-leaf tea by the pot or by weight (fictional demo)</title>
-<meta name="description" content="Demo website for a fictional tea shop: 23 loose-leaf teas with origin, water temperature, steeping time and sample prices, plus a brewing timer. Not a real business.">
+<meta name="description" content="Demo website for a fictional tea shop: a glass teapot you can swirl, 23 loose-leaf teas with water temperature, steeping time and sample prices, and a brewing timer. Not a real business.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#DDE6DD">
+<meta name="color-scheme" content="only light">
+<script>if(window.WebGL2RenderingContext&&!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('live')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Vollkorn:wght@400..700&display=swap" rel="stylesheet">
+<script>setTimeout(()=>{const f=document.getElementById('gf');if(f&&!f.sheet){const n=f.cloneNode();n.media='print';n.onload=()=>n.media='all';f.replaceWith(n)}},1200)</script><link id="gf" href="https://fonts.googleapis.com/css2?family=Vollkorn:wght@400..700&display=swap" rel="stylesheet">
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="preload" as="image" href="img/pot.webp" media="(min-aspect-ratio:7/5)" fetchpriority="high">
+<link rel="preload" as="image" href="img/pot-sq.webp" media="(min-aspect-ratio:1/1) and (max-aspect-ratio:1399/1000)" fetchpriority="high">
+<link rel="preload" as="image" href="img/pot-tab.webp" media="(min-aspect-ratio:13/20) and (max-aspect-ratio:999/1000)" fetchpriority="high">
+<link rel="preload" as="image" href="img/pot-tall.webp" media="(max-aspect-ratio:649/1000) and (min-height:720px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/pot-short.webp" media="(max-aspect-ratio:649/1000) and (max-height:719px)" fetchpriority="high">
+<link rel="stylesheet" href="style.css?v=6r6">
 </head>
 <body>
-<a class="skip" href="#list">Skip to the tea list</a>
-<div class="page">
-<div class="main">
-  <header class="top">
-    <p class="brand">Kettle &amp; Leaf <small>Fictional demo</small></p>
-    <nav aria-label="Main"><a href="#list">Tea list</a><a href="#sitting-in">Sitting in</a><a href="#hours">Opening hours</a></nav>
-  </header>
+<a class="skip" href="#teas">Skip to the teas</a>
+<header>
+  <p class="brand">Kettle &amp; Leaf <small>Fictional demo</small></p>
+  <nav aria-label="Main"><a href="#sitting-in">Sitting in</a><a href="#hours">Opening hours</a><a class="btn" href="#teas">Choose a tea</a></nav>
+</header>
 
-  <main>
-    <h1>Loose-leaf tea, <span>by the pot</span> <span>or by weight</span></h1>
-    <p class="intro">We keep 23 teas. Drink a pot here, or have 50 g weighed out to take home. Pick one and the timer counts down its first pot.</p>
-    <img class="wide phone" src="img/hero.jpg" alt="Hot water poured from a dark clay jug into small white cups, steam rising" width="1400" height="2100" fetchpriority="high">
+<main>
+  <!-- the teapot: one drawing that stays in place while the page moves past it -->
+  <div class="world">
+    <div class="pin"><div class="view">
+      <picture class="poster on" style="--y:55%"><source media="(min-aspect-ratio:1/1) and (max-aspect-ratio:1399/1000)" srcset="img/pot-sq.webp"><source media="(min-aspect-ratio:13/20) and (max-aspect-ratio:999/1000)" srcset="img/pot-tab.webp"><source media="(max-aspect-ratio:649/1000) and (max-height:719px)" srcset="img/pot-short.webp"><source media="(max-aspect-ratio:649/1000)" srcset="img/pot-tall.webp"><img src="img/pot.webp" alt="" width="1980" height="900" fetchpriority="high"></picture>
+      <canvas id="pot" role="img" aria-label="A clear glass teapot. Tea leaves float, sink and open, and the water turns amber. Drag it sideways to lean the pot and stir the tea."></canvas>
+    </div></div>
 
-    <div class="teas">
-    <nav class="jump" aria-label="Kinds of tea"><a href="#green">Green</a><a href="#white">White</a><a href="#oolong">Oolong</a><a href="#black">Black</a><a href="#dark">Dark</a><a href="#herbal">Herbal</a><i class="line" aria-hidden="true"></i></nav>
-
-    <fieldset class="list" id="list">
-      <legend class="sr">Tea list. Choose a tea to set the timer.</legend>
-      <section class="group" id="green" aria-labelledby="green-h">
-        <div class="ghead"><h2 id="green-h">Green tea</h2><span class="n" aria-hidden="true">Water</span><span class="n" aria-hidden="true">Time</span><span class="n" aria-hidden="true">Pot</span><span class="n" aria-hidden="true">50 g</span></div>
-        <label class="tea" style="--cup:#CDCB6E">
-          <input class="sr" type="radio" name="tea" value="Sencha" data-c="75" data-s="90" data-g="3" checked>
-          <span class="name">Sencha</span>
-          <span class="about"><span class="from">Shizuoka, Japan.</span> Grassy and a little sweet. Most people start with this one.</span>
-          <span class="n water">75 °C</span><span class="n time">1:30</span><span class="n pot">$7</span><span class="n bag">$12</span>
-        </label>
-        <label class="tea" style="--cup:#D2BC62">
-          <input class="sr" type="radio" name="tea" value="Genmaicha" data-c="85" data-s="120" data-g="3">
-          <span class="name">Genmaicha</span>
-          <span class="about"><span class="from">Kyoto, Japan.</span> Green tea mixed with toasted rice. Smells like popcorn.</span>
-          <span class="n water">85 °C</span><span class="n time">2:00</span><span class="n pot">$6</span><span class="n bag">$9</span>
-        </label>
-        <label class="tea" style="--cup:#B26F34">
-          <input class="sr" type="radio" name="tea" value="Hojicha" data-c="95" data-s="60" data-g="3">
-          <span class="name">Hojicha</span>
-          <span class="about"><span class="from">Kyoto, Japan.</span> Roasted until the leaf turns brown. Low in caffeine, so it is fine after dinner.</span>
-          <span class="n water">95 °C</span><span class="n time">1:00</span><span class="n pot">$6</span><span class="n bag">$10</span>
-        </label>
-        <label class="tea" style="--cup:#DACB78">
-          <input class="sr" type="radio" name="tea" value="Longjing" data-c="80" data-s="150" data-g="3">
-          <span class="name">Longjing</span>
-          <span class="about"><span class="from">Hangzhou, China.</span> Also called Dragon Well. Flat, pan-fired leaves that taste of chestnut.</span>
-          <span class="n water">80 °C</span><span class="n time">2:30</span><span class="n pot">$9</span><span class="n bag">$19</span>
-        </label>
-        <label class="tea" style="--cup:#DFCC7E">
-          <input class="sr" type="radio" name="tea" value="Jasmine pearls" data-c="80" data-s="180" data-g="3">
-          <span class="name">Jasmine pearls</span>
-          <span class="about"><span class="from">Fujian, China.</span> Leaves rolled into beads and scented with fresh jasmine.</span>
-          <span class="n water">80 °C</span><span class="n time">3:00</span><span class="n pot">$8</span><span class="n bag">$15</span>
-        </label>
-      </section>
-      <img class="wide" src="img/table.jpg" alt="A long wooden table laid with small white cups, a side-handled teapot and a branch in a tall vase" width="1100" height="734" loading="lazy">
-      <section class="group" id="white" aria-labelledby="white-h">
-        <div class="ghead"><h2 id="white-h">White tea</h2><span class="n" aria-hidden="true">Water</span><span class="n" aria-hidden="true">Time</span><span class="n" aria-hidden="true">Pot</span><span class="n" aria-hidden="true">50 g</span></div>
-        <label class="tea" style="--cup:#E6D48E">
-          <input class="sr" type="radio" name="tea" value="Silver Needle" data-c="80" data-s="240" data-g="4">
-          <span class="name">Silver Needle</span>
-          <span class="about"><span class="from">Fuding, China.</span> Buds only, still covered in white down. Pale and soft, something like melon.</span>
-          <span class="n water">80 °C</span><span class="n time">4:00</span><span class="n pot">$11</span><span class="n bag">$26</span>
-        </label>
-        <label class="tea" style="--cup:#E0BE6A">
-          <input class="sr" type="radio" name="tea" value="White Peony" data-c="85" data-s="240" data-g="4">
-          <span class="name">White Peony</span>
-          <span class="about"><span class="from">Fuding, China.</span> Buds with the first two leaves. Fuller than Silver Needle and half the price.</span>
-          <span class="n water">85 °C</span><span class="n time">4:00</span><span class="n pot">$8</span><span class="n bag">$14</span>
-        </label>
-        <img class="fill" src="img/cup.jpg" alt="A white porcelain bowl of golden tea on a dark cloth" width="1100" height="1375" loading="lazy">
-      </section>
-      <section class="group" id="oolong" aria-labelledby="oolong-h">
-        <div class="ghead"><h2 id="oolong-h">Oolong</h2><span class="n" aria-hidden="true">Water</span><span class="n" aria-hidden="true">Time</span><span class="n" aria-hidden="true">Pot</span><span class="n" aria-hidden="true">50 g</span></div>
-        <label class="tea" style="--cup:#DDBE55">
-          <input class="sr" type="radio" name="tea" value="Alishan" data-c="95" data-s="180" data-g="5">
-          <span class="name">Alishan</span>
-          <span class="about"><span class="from">Chiayi, Taiwan.</span> High-mountain oolong, hardly roasted. Flowers first, then cream.</span>
-          <span class="n water">95 °C</span><span class="n time">3:00</span><span class="n pot">$10</span><span class="n bag">$22</span>
-        </label>
-        <label class="tea" style="--cup:#CF9232">
-          <input class="sr" type="radio" name="tea" value="Dong Ding" data-c="95" data-s="180" data-g="5">
-          <span class="name">Dong Ding</span>
-          <span class="about"><span class="from">Nantou, Taiwan.</span> Medium roast, rolled tight. Nutty, and the same leaves will do three pots.</span>
-          <span class="n water">95 °C</span><span class="n time">3:00</span><span class="n pot">$9</span><span class="n bag">$18</span>
-        </label>
-        <label class="tea" style="--cup:#C97A2B">
-          <input class="sr" type="radio" name="tea" value="Oriental Beauty" data-c="85" data-s="180" data-g="4">
-          <span class="name">Oriental Beauty</span>
-          <span class="about"><span class="from">Hsinchu, Taiwan.</span> Small insects bite the leaf before it is picked, which is where the honey taste comes from.</span>
-          <span class="n water">85 °C</span><span class="n time">3:00</span><span class="n pot">$12</span><span class="n bag">$28</span>
-        </label>
-        <label class="tea" style="--cup:#D9C25C">
-          <input class="sr" type="radio" name="tea" value="Tieguanyin" data-c="95" data-s="180" data-g="5">
-          <span class="name">Tieguanyin</span>
-          <span class="about"><span class="from">Anxi, China.</span> The lighter, greener style. Smells of orchids when you warm the pot.</span>
-          <span class="n water">95 °C</span><span class="n time">3:00</span><span class="n pot">$9</span><span class="n bag">$17</span>
-        </label>
-        <label class="tea" style="--cup:#A9561E">
-          <input class="sr" type="radio" name="tea" value="Da Hong Pao" data-c="95" data-s="150" data-g="5">
-          <span class="name">Da Hong Pao</span>
-          <span class="about"><span class="from">Wuyi Mountains, China.</span> Long dark leaves and a heavy roast. Tastes of stone and burnt sugar.</span>
-          <span class="n water">95 °C</span><span class="n time">2:30</span><span class="n pot">$11</span><span class="n bag">$24</span>
-        </label>
-      </section>
-      <img class="wide" src="img/cups.jpg" alt="Five glass cups of amber oolong on dark saucers beside a clay pot and a glass jug" width="1100" height="734" loading="lazy">
-      <section class="group" id="black" aria-labelledby="black-h">
-        <div class="ghead"><h2 id="black-h">Black tea</h2><span class="n" aria-hidden="true">Water</span><span class="n" aria-hidden="true">Time</span><span class="n" aria-hidden="true">Pot</span><span class="n" aria-hidden="true">50 g</span></div>
-        <label class="tea" style="--cup:#8C3414">
-          <input class="sr" type="radio" name="tea" value="Assam" data-c="100" data-s="240" data-g="3">
-          <span class="name">Assam</span>
-          <span class="about"><span class="from">Assam, India.</span> Strong and malty. This is the one for milk.</span>
-          <span class="n water">100 °C</span><span class="n time">4:00</span><span class="n pot">$6</span><span class="n bag">$8</span>
-        </label>
-        <label class="tea" style="--cup:#D08434">
-          <input class="sr" type="radio" name="tea" value="Darjeeling, first flush" data-c="90" data-s="180" data-g="3">
-          <span class="name">Darjeeling, first flush</span>
-          <span class="about"><span class="from">West Bengal, India.</span> Picked in spring. Lighter than you expect a black tea to be, and best without milk.</span>
-          <span class="n water">90 °C</span><span class="n time">3:00</span><span class="n pot">$9</span><span class="n bag">$19</span>
-        </label>
-        <label class="tea" style="--cup:#9C4218">
-          <input class="sr" type="radio" name="tea" value="Keemun" data-c="95" data-s="180" data-g="3">
-          <span class="name">Keemun</span>
-          <span class="about"><span class="from">Qimen, China.</span> Smooth, a bit like cocoa. Good with something sweet.</span>
-          <span class="n water">95 °C</span><span class="n time">3:00</span><span class="n pot">$8</span><span class="n bag">$14</span>
-        </label>
-        <label class="tea" style="--cup:#B14A17">
-          <input class="sr" type="radio" name="tea" value="Red Jade" data-c="95" data-s="180" data-g="3">
-          <span class="name">Red Jade</span>
-          <span class="about"><span class="from">Sun Moon Lake, Taiwan.</span> Also sold as Ruby No. 18. Cinnamon, then a cool minty finish.</span>
-          <span class="n water">95 °C</span><span class="n time">3:00</span><span class="n pot">$9</span><span class="n bag">$18</span>
-        </label>
-        <label class="tea" style="--cup:#A24A1B">
-          <input class="sr" type="radio" name="tea" value="Lapsang Souchong" data-c="100" data-s="180" data-g="3">
-          <span class="name">Lapsang Souchong</span>
-          <span class="about"><span class="from">Wuyi Mountains, China.</span> Dried over pine smoke, and the whole table will smell it.</span>
-          <span class="n water">100 °C</span><span class="n time">3:00</span><span class="n pot">$7</span><span class="n bag">$11</span>
-        </label>
-      </section>
-      <section class="group" id="dark" aria-labelledby="dark-h">
-        <div class="ghead"><h2 id="dark-h">Dark tea</h2><span class="n" aria-hidden="true">Water</span><span class="n" aria-hidden="true">Time</span><span class="n" aria-hidden="true">Pot</span><span class="n" aria-hidden="true">50 g</span></div>
-        <label class="tea" style="--cup:#5A1F10">
-          <input class="sr" type="radio" name="tea" value="Ripe pu-erh" data-c="100" data-s="180" data-g="5">
-          <span class="name">Ripe pu-erh</span>
-          <span class="about"><span class="from">Yunnan, China.</span> Earthy and nearly black in the cup. We rinse the leaves once before your first pot.</span>
-          <span class="n water">100 °C</span><span class="n time">3:00</span><span class="n pot">$8</span><span class="n bag">$13</span>
-        </label>
-        <label class="tea" style="--cup:#74290F">
-          <input class="sr" type="radio" name="tea" value="Liu Bao" data-c="100" data-s="180" data-g="5">
-          <span class="name">Liu Bao</span>
-          <span class="about"><span class="from">Guangxi, China.</span> Aged in baskets. Softer than pu-erh, with a sweet, woody end.</span>
-          <span class="n water">100 °C</span><span class="n time">3:00</span><span class="n pot">$9</span><span class="n bag">$15</span>
-        </label>
-        <img class="fill" src="img/teapot.jpg" alt="A small brown clay teapot and a white cup on an old wooden stool" width="1100" height="1944" loading="lazy">
-      </section>
-      <section class="group" id="herbal" aria-labelledby="herbal-h">
-        <div class="ghead"><h2 id="herbal-h">Herbal, no caffeine</h2><span class="n" aria-hidden="true">Water</span><span class="n" aria-hidden="true">Time</span><span class="n" aria-hidden="true">Pot</span><span class="n" aria-hidden="true">50 g</span></div>
-        <label class="tea" style="--cup:#E0B53C">
-          <input class="sr" type="radio" name="tea" value="Chamomile" data-c="100" data-s="300" data-g="2">
-          <span class="name">Chamomile</span>
-          <span class="about"><span class="from">Nile Delta, Egypt.</span> Whole flowers. Leave it longer if you like it strong.</span>
-          <span class="n water">100 °C</span><span class="n time">5:00</span><span class="n pot">$6</span><span class="n bag">$8</span>
-        </label>
-        <label class="tea" style="--cup:#D5CE76">
-          <input class="sr" type="radio" name="tea" value="Lemon verbena" data-c="100" data-s="300" data-g="2">
-          <span class="name">Lemon verbena</span>
-          <span class="about"><span class="from">Drôme, France.</span> Long green leaves with a clean lemon smell.</span>
-          <span class="n water">100 °C</span><span class="n time">5:00</span><span class="n pot">$6</span><span class="n bag">$9</span>
-        </label>
-        <label class="tea" style="--cup:#B4400F">
-          <input class="sr" type="radio" name="tea" value="Rooibos" data-c="100" data-s="300" data-g="3">
-          <span class="name">Rooibos</span>
-          <span class="about"><span class="from">Cederberg, South Africa.</span> Red and naturally sweet. Works with milk.</span>
-          <span class="n water">100 °C</span><span class="n time">5:00</span><span class="n pot">$6</span><span class="n bag">$8</span>
-        </label>
-        <label class="tea" style="--cup:#CF9A3A">
-          <input class="sr" type="radio" name="tea" value="Buckwheat" data-c="100" data-s="300" data-g="5">
-          <span class="name">Buckwheat</span>
-          <span class="about"><span class="from">Hokkaido, Japan.</span> Roasted grain that tastes like toast. Not for anyone with a buckwheat allergy.</span>
-          <span class="n water">100 °C</span><span class="n time">5:00</span><span class="n pot">$6</span><span class="n bag">$8</span>
-        </label>
-        <img class="fill" src="img/dried.jpg" alt="Spoons of chamomile and other dried herbs and leaves on pale stone" width="1100" height="1650" loading="lazy">
-      </section>
-    </fieldset>
-    </div>
-    <p class="fine">Prices are samples for this demo. A pot is 500 ml. Times are for the first pot; add half a minute for each refill.</p>
-
-    <section class="after" id="sitting-in">
-      <h2>Sitting in</h2>
-      <div class="sit">
-        <img src="img/teapot.jpg" alt="A small brown clay teapot and a white cup on an old wooden stool against a plaster wall" width="1100" height="1944" loading="lazy">
-        <div>
-          <p>There are five tables and a long one by the window. You order at the counter, we bring the pot with the leaves already in it and a jug of hot water at the right temperature for that tea.</p>
-          <p>The jug gets refilled as often as you ask. Oolongs and dark teas are worth a second and third pot from the same leaves, so please don’t let us clear them too early.</p>
-          <p>You can bring a cake from somewhere else. We only ask that nobody brings coffee, because the whole room ends up smelling of it.</p>
-          <img class="fill" src="img/cups.jpg" alt="Five glass cups of amber oolong on dark saucers beside a clay pot and a glass jug" width="1100" height="734" loading="lazy">
-          <h2 id="cooler">Cooler water without a thermometer</h2>
-          <p>Mix boiling water with tap water at about 20&nbsp;°C, then pour it on the leaves.</p>
-          <table>
-            <tr><th scope="row">90 °C</th><td>7 parts boiling, 1 part cold</td></tr>
-            <tr><th scope="row">80 °C</th><td>3 parts boiling, 1 part cold</td></tr>
-            <tr><th scope="row">70 °C</th><td>5 parts boiling, 3 parts cold</td></tr>
-            <tr><th scope="row">60 °C</th><td>equal parts</td></tr>
-          </table>
+      <section class="hero" id="top">
+        <h1>Loose-leaf tea, <span>by the pot</span> <span>or by weight</span></h1>
+        <div class="say">
+          <p>We keep 23 teas. Drink a pot here, or have 50&nbsp;g weighed out to take home.</p>
+          <p class="act"><button type="button" id="swirl">Swirl the pot</button> <span>or drag it</span></p>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section class="after hours" id="hours">
-      <div>
-        <h2>Opening hours</h2>
-        <table>
-          <tr><th scope="row">Wednesday to Friday</th><td>11:00 to 19:00</td></tr>
-          <tr><th scope="row">Saturday, Sunday</th><td>10:00 to 18:00</td></tr>
-          <tr><th scope="row">Monday, Tuesday</th><td>closed</td></tr>
-        </table>
-        <p>3 Example Lane, Riverside (made-up address). Tables are first come, first served and seat up to four. Last pot goes out half an hour before we close.</p>
-      </div>
-      <img src="img/rolled.jpg" alt="Loose green tea spilling from a wooden tube beside a black teapot and two cups on a tray" width="1100" height="1650" loading="lazy">
-    </section>
-  </main>
+      <section class="stop" id="s1"><div class="cap"><h2>Picked</h2><p>The bud and the two youngest leaves, taken from the tip of the branch.</p></div><picture style="--x:65%;--y:37%"><source media="(orientation:portrait)" srcset="img/stop1-tall.webp" width="968" height="1560"><img src="img/stop1.webp" alt="A fresh tea shoot: two green leaves with toothed edges and a downy bud" width="2200" height="1000" loading="lazy"></picture></section>
+      <section class="stop" id="s2"><div class="cap"><h2>Withered</h2><p>They lie out for hours and lose water, until they bend without breaking.</p></div><picture style="--x:68%;--y:37%"><source media="(orientation:portrait)" srcset="img/stop2-tall.webp" width="968" height="1560"><img src="img/stop2.webp" alt="The same shoot gone soft, the leaves drooping and turning brown at the edges" width="2200" height="1000" loading="lazy"></picture></section>
+      <section class="stop" id="s3"><div class="cap"><h2>Rolled</h2><p>Rolling breaks the leaf inside. Air turns it brown, then heat dries it so it keeps.</p></div><picture style="--x:65%;--y:37%"><source media="(orientation:portrait)" srcset="img/stop3-tall.webp" width="968" height="1560"><img src="img/stop3.webp" alt="The shoot rolled up and dried: dark twisted leaves and a pale bud" width="2200" height="1000" loading="lazy"></picture></section>
+      <section class="stop" id="s4"><div class="cap"><h2>In the pot</h2><p>Four grams of leaf for 250 ml of water at 85 °C. They float until they are wet through.</p></div><picture style="--x:68%;--y:40%"><source media="(orientation:portrait)" srcset="img/stop4-tall.webp" width="968" height="1560"><img src="img/stop4.webp" alt="Dry leaves dropping into the open glass teapot, the lid held to one side" width="2200" height="1000" loading="lazy"></picture></section>
+      <section class="stop" id="s5"><div class="cap"><h2>Steeped</h2><p>The colour runs out in threads and sinks. This tea takes three minutes.</p></div><picture style="--x:67%;--y:39%"><source media="(orientation:portrait)" srcset="img/stop5-tall.webp" width="968" height="1560"><img src="img/stop5.webp" alt="Close view of the pot: leaves opening while amber threads spread through the water" width="2200" height="1000" loading="lazy"></picture><picture class="near" style="--x:70%;--y:34%"><source media="(orientation:portrait)" srcset="img/near5-tall.webp" width="968" height="1560"><img src="img/near5.webp" alt="" width="2200" height="1000" loading="lazy"></picture></section>
+      <section class="stop" id="s6"><div class="cap"><h2>Poured</h2><p>Pour out all of it. Leaves left in water keep brewing and turn bitter.</p></div><picture style="--x:53%;--y:37%"><source media="(orientation:portrait)" srcset="img/stop6-tall.webp" width="968" height="1560"><img src="img/stop6.webp" alt="The glass teapot leaning, amber tea falling from the spout into a glass cup" width="2200" height="1000" loading="lazy"></picture></section>
 
-  <footer>
-    <p><strong>Kettle &amp; Leaf is a concept demo, not a real business.</strong> The name, address, hours, teas on offer and prices are sample content. Photos are from <a href="https://unsplash.com">Unsplash</a>, credited in CREDITS.txt. Website by <a href="https://heipisinging.com/shop">heipisinging.com</a>.</p>
-  </footer>
-</div>
-
-<aside class="timer" aria-label="Brewing timer">
-  <img src="img/hero.jpg" alt="" width="1400" height="2100">
-  <div class="cup" aria-hidden="true"><i data-t="tea"></i></div>
-  <button type="button" class="look" id="t-look" aria-label="Show the cup"><span class="bowl" aria-hidden="true"><i class="water"></i><i class="tea-c" data-t="tea"></i><img src="img/bowl.webp" alt="" width="790" height="670"></span></button>
-  <div class="what">
-    <h2 data-t="name">Sencha</h2>
-    <p data-t="how"></p>
+      <section class="teas" id="teas">
+        <picture style="--x:68%;--y:23%"><source media="(orientation:portrait)" srcset="img/tool-tall.webp" width="968" height="1560"><img src="img/tool.webp" alt="The glass teapot, full of amber tea" width="2200" height="1000" loading="lazy"></picture>
+        <div class="tool">
+        <h2>Choose a tea</h2>
+        <div class="tabs" role="group" aria-label="Kinds of tea">
+          <button type="button" data-g="green" aria-pressed="false">Green</button>
+          <button type="button" data-g="white" aria-pressed="false">White</button>
+          <button type="button" data-g="oolong" aria-pressed="true">Oolong</button>
+          <button type="button" data-g="black" aria-pressed="false">Black</button>
+          <button type="button" data-g="dark" aria-pressed="false">Dark</button>
+          <button type="button" data-g="herbal" aria-pressed="false">Herbal</button>
+        </div>
+        <fieldset id="list" data-show="oolong">
+          <legend class="sr">Tea</legend>
+          <div class="kind" id="k-green" role="group" aria-label="Green tea"><b aria-hidden="true">Green</b><div>
+            <label style="--cup:#CDCB6E"><input type="radio" name="tea" value="Sencha" data-k="needle" data-c="75" data-s="90" data-g="3" data-pot="7" data-bag="12" data-from="Shizuoka, Japan" data-note="Grassy and a little sweet. Most people start with this one."><span>Sencha</span></label>
+            <label style="--cup:#D2BC62"><input type="radio" name="tea" value="Genmaicha" data-k="needle" data-c="85" data-s="120" data-g="3" data-pot="6" data-bag="9" data-from="Kyoto, Japan" data-note="Green tea mixed with toasted rice. Smells like popcorn."><span>Genmaicha</span></label>
+            <label style="--cup:#B26F34"><input type="radio" name="tea" value="Hojicha" data-k="brown" data-c="95" data-s="60" data-g="3" data-pot="6" data-bag="10" data-from="Kyoto, Japan" data-note="Roasted until the leaf turns brown. Low in caffeine, so it is fine after dinner."><span>Hojicha</span></label>
+            <label style="--cup:#DACB78"><input type="radio" name="tea" value="Longjing" data-k="flat" data-c="80" data-s="150" data-g="3" data-pot="9" data-bag="19" data-from="Hangzhou, China" data-note="Also called Dragon Well. Flat, pan-fired leaves that taste of chestnut."><span>Longjing</span></label>
+            <label style="--cup:#DFCC7E"><input type="radio" name="tea" value="Jasmine pearls" data-k="pearl" data-c="80" data-s="180" data-g="3" data-pot="8" data-bag="15" data-from="Fujian, China" data-note="Leaves rolled into beads and scented with fresh jasmine."><span>Jasmine pearls</span></label>
+          </div></div>
+          <div class="kind" id="k-white" role="group" aria-label="White tea"><b aria-hidden="true">White</b><div>
+            <label style="--cup:#E6D48E"><input type="radio" name="tea" value="Silver Needle" data-k="bud" data-c="80" data-s="240" data-g="4" data-pot="11" data-bag="26" data-from="Fuding, China" data-note="Buds only, still covered in white down. Pale and soft, something like melon."><span>Silver Needle</span></label>
+            <label style="--cup:#E0BE6A"><input type="radio" name="tea" value="White Peony" data-k="open" data-c="85" data-s="240" data-g="4" data-pot="8" data-bag="14" data-from="Fuding, China" data-note="Buds with the first two leaves. Fuller than Silver Needle and half the price."><span>White Peony</span></label>
+          </div></div>
+          <div class="kind" id="k-oolong" role="group" aria-label="Oolong"><b aria-hidden="true">Oolong</b><div>
+            <label style="--cup:#DDBE55"><input type="radio" name="tea" value="Alishan" data-k="ball" data-c="95" data-s="180" data-g="5" data-pot="10" data-bag="22" data-from="Chiayi, Taiwan" data-note="High-mountain oolong, hardly roasted. Flowers first, then cream."><span>Alishan</span></label>
+            <label style="--cup:#CF9232"><input type="radio" name="tea" value="Dong Ding" data-k="ball" data-c="95" data-s="180" data-g="5" data-pot="9" data-bag="18" data-from="Nantou, Taiwan" data-note="Medium roast, rolled tight. Nutty, and the same leaves will do three pots."><span>Dong Ding</span></label>
+            <label style="--cup:#C97A2B"><input type="radio" name="tea" value="Oriental Beauty" data-k="beauty" data-c="85" data-s="180" data-g="4" data-pot="12" data-bag="28" data-from="Hsinchu, Taiwan" data-note="Small insects bite the leaf before it is picked, which is where the honey taste comes from." checked><span>Oriental Beauty</span></label>
+            <label style="--cup:#D9C25C"><input type="radio" name="tea" value="Tieguanyin" data-k="ball" data-c="95" data-s="180" data-g="5" data-pot="9" data-bag="17" data-from="Anxi, China" data-note="The lighter, greener style. Smells of orchids when you warm the pot."><span>Tieguanyin</span></label>
+            <label style="--cup:#A9561E"><input type="radio" name="tea" value="Da Hong Pao" data-k="strip" data-c="95" data-s="150" data-g="5" data-pot="11" data-bag="24" data-from="Wuyi Mountains, China" data-note="Long dark leaves and a heavy roast. Tastes of stone and burnt sugar."><span>Da Hong Pao</span></label>
+          </div></div>
+          <div class="kind" id="k-black" role="group" aria-label="Black tea"><b aria-hidden="true">Black</b><div>
+            <label style="--cup:#8C3414"><input type="radio" name="tea" value="Assam" data-k="twist" data-c="100" data-s="240" data-g="3" data-pot="6" data-bag="8" data-from="Assam, India" data-note="Strong and malty. This is the one for milk."><span>Assam</span></label>
+            <label style="--cup:#D08434"><input type="radio" name="tea" value="Darjeeling, first flush" data-k="beauty" data-c="90" data-s="180" data-g="3" data-pot="9" data-bag="19" data-from="West Bengal, India" data-note="Picked in spring. Lighter than you expect a black tea to be, and best without milk."><span>Darjeeling, first flush</span></label>
+            <label style="--cup:#9C4218"><input type="radio" name="tea" value="Keemun" data-k="twist" data-c="95" data-s="180" data-g="3" data-pot="8" data-bag="14" data-from="Qimen, China" data-note="Smooth, a bit like cocoa. Good with something sweet."><span>Keemun</span></label>
+            <label style="--cup:#B14A17"><input type="radio" name="tea" value="Red Jade" data-k="twist" data-c="95" data-s="180" data-g="3" data-pot="9" data-bag="18" data-from="Sun Moon Lake, Taiwan" data-note="Also sold as Ruby No. 18. Cinnamon, then a cool minty finish."><span>Red Jade</span></label>
+            <label style="--cup:#A24A1B"><input type="radio" name="tea" value="Lapsang Souchong" data-k="twist" data-c="100" data-s="180" data-g="3" data-pot="7" data-bag="11" data-from="Wuyi Mountains, China" data-note="Dried over pine smoke, and the whole table will smell it."><span>Lapsang Souchong</span></label>
+          </div></div>
+          <div class="kind" id="k-dark" role="group" aria-label="Dark tea"><b aria-hidden="true">Dark</b><div>
+            <label style="--cup:#5A1F10"><input type="radio" name="tea" value="Ripe pu-erh" data-k="twist" data-c="100" data-s="180" data-g="5" data-pot="8" data-bag="13" data-from="Yunnan, China" data-note="Earthy and nearly black in the cup. We rinse the leaves once before your first pot."><span>Ripe pu-erh</span></label>
+            <label style="--cup:#74290F"><input type="radio" name="tea" value="Liu Bao" data-k="twist" data-c="100" data-s="180" data-g="5" data-pot="9" data-bag="15" data-from="Guangxi, China" data-note="Aged in baskets. Softer than pu-erh, with a sweet, woody end."><span>Liu Bao</span></label>
+          </div></div>
+          <div class="kind" id="k-herbal" role="group" aria-label="Herbal, no caffeine"><b aria-hidden="true">Herbal</b><div>
+            <label style="--cup:#E0B53C"><input type="radio" name="tea" value="Chamomile" data-k="flower" data-c="100" data-s="300" data-g="2" data-pot="6" data-bag="8" data-from="Nile Delta, Egypt" data-note="Whole flowers. Leave it longer if you like it strong."><span>Chamomile</span></label>
+            <label style="--cup:#D5CE76"><input type="radio" name="tea" value="Lemon verbena" data-k="herb" data-c="100" data-s="300" data-g="2" data-pot="6" data-bag="9" data-from="Drôme, France" data-note="Long green leaves with a clean lemon smell."><span>Lemon verbena</span></label>
+            <label style="--cup:#B4400F"><input type="radio" name="tea" value="Rooibos" data-k="straw" data-c="100" data-s="300" data-g="3" data-pot="6" data-bag="8" data-from="Cederberg, South Africa" data-note="Red and naturally sweet. Works with milk."><span>Rooibos</span></label>
+            <label style="--cup:#CF9A3A"><input type="radio" name="tea" value="Buckwheat" data-k="grain" data-c="100" data-s="300" data-g="5" data-pot="6" data-bag="8" data-from="Hokkaido, Japan" data-note="Roasted grain that tastes like toast. Not for anyone with a buckwheat allergy."><span>Buckwheat</span></label>
+          </div></div>
+        </fieldset>
+        <div class="brew">
+          <p class="clock" id="clock" role="timer">3:00</p>
+          <button type="button" id="start">Start the timer</button>
+          <button type="button" id="reset" class="quiet" hidden>Reset</button>
+        </div>
+        <p class="msg" id="msg" role="status"></p>
+        <div class="answer" aria-live="polite">
+          <dl><div><dt>Water</dt><dd id="a-c">85 °C</dd></div><div><dt>Leaf, 250&nbsp;ml</dt><dd id="a-g">4 g</dd></div><div><dt>Pot here</dt><dd id="a-pot">$12</dd></div><div><dt>50&nbsp;g bag</dt><dd id="a-bag">$28</dd></div></dl>
+          <p id="a-note">Hsinchu, Taiwan. Small insects bite the leaf before it is picked, which is where the honey taste comes from.</p>
+        </div>
+        <p class="fine">Sample prices. A pot is 500&nbsp;ml. Times are for the first pot; add half a minute for each refill.</p>
+        </div>
+      </section>
   </div>
-  <p class="clock" data-t="clock" role="timer">1:30</p>
-  <div class="ctrl">
-    <button type="button" data-t="start">Start</button>
-    <button type="button" data-t="reset" class="reset" hidden>Reset</button>
-  </div>
-  <p class="msg" data-t="msg" role="status"></p>
-</aside>
 
-<!-- phones: the same timer, full screen, with the cup -->
-<dialog class="brew" id="brew" aria-label="Brewing timer">
-  <i class="tint" data-t="tint"></i>
-  <button type="button" class="shut" id="b-shut">Back to the tea list</button>
-  <h2 data-t="name">Sencha</h2>
-  <p data-t="how"></p>
-  <div class="stage"><span class="bowl" aria-hidden="true"><i class="water"></i><i class="tea-c" data-t="tea"></i><i class="ring"></i><i class="ring"></i><img src="img/bowl.webp" alt="" width="790" height="670"><span class="steam"><img src="img/steam.webp" alt="" width="440" height="460"><img src="img/steam.webp" alt="" width="440" height="460"></span></span></div>
-  <p class="clock" data-t="clock" role="timer">1:30</p>
-  <p class="msg" data-t="msg"></p>
-  <div class="ctrl">
-    <button type="button" data-t="start">Start</button>
-    <button type="button" data-t="reset" class="reset" hidden>Reset</button>
+  <section class="sit" id="sitting-in">
+    <picture><source media="(orientation:portrait)" srcset="img/cup-tall.webp" width="780" height="1000"><img src="img/cup.webp" alt="A glass cup of amber tea, with the teapot standing behind it" width="1920" height="900" loading="lazy"></picture>
+    <div><h2>Sitting in</h2>
+    <p>Five tables, and a long one by the window. Order at the counter and we bring the pot, with a jug of hot water that is refilled as often as you ask.</p>
+    <p>Bring a cake if you like, but please no coffee: the whole room ends up smelling of it.</p></div>
+  </section>
+
+  <div class="two">
+  <section id="hours">
+    <h2>Opening hours</h2>
+    <table>
+      <tr><th scope="row">Wednesday to Friday</th><td>11:00 to 19:00</td></tr>
+      <tr><th scope="row">Saturday, Sunday</th><td>10:00 to 18:00</td></tr>
+      <tr><th scope="row">Monday, Tuesday</th><td>closed</td></tr>
+    </table>
+    <p>3 Example Lane, Riverside (made-up address). First come, first served, up to four at a table. Last pot half an hour before we close.</p>
+  </section>
+  <section id="cooler">
+    <h2>Cooler water, no thermometer</h2>
+    <table>
+      <tr><th scope="row">90 °C</th><td>7 parts boiling, 1 part cold</td></tr>
+      <tr><th scope="row">80 °C</th><td>3 parts boiling, 1 part cold</td></tr>
+      <tr><th scope="row">70 °C</th><td>5 parts boiling, 3 parts cold</td></tr>
+      <tr><th scope="row">60 °C</th><td>equal parts</td></tr>
+    </table>
+    <p>Cold means tap water at about 20&nbsp;°C. Mix first, then pour it on the leaves.</p>
+  </section>
   </div>
-</dialog>
-</div>
-<script src="timer.js?v=3"></script>
+</main>
+
+<footer>
+  <p><strong>Kettle &amp; Leaf is a concept demo, not a real business.</strong> The name, address, hours, teas on offer and prices are sample content. The teapot, tea and leaves are 3D models drawn for this page; see CREDITS.txt. Website by <a href="https://heipisinging.com/shop">heipisinging.com</a>.</p>
+</footer>
+<script src="timer.js?v=6" onerror="document.documentElement.classList.remove('live')"></script>
+<script src="lenis.min.js?v=6"></script>
+<script src="smooth.js?v=6"></script>
+<script src="scene.js?v=6r7"></script>
 </body>
 </html>

@@ -1,18 +1,20 @@
 Kettle & Leaf, concept demo (fictional business)
 
-Photos: Unsplash License (free for commercial use, no attribution required; credited anyway)
-https://unsplash.com/license
-Downloaded 2026-12-21. All are free (non-Unsplash+) photos. No AI-generated images.
+The teapot, the tea, the leaves and the cup are 3D, drawn live by scene.js (source in src/). The pictures img/*.webp named
+pot, stop1-6, near5, tool and cup (and their -tall versions) are stills of that same scene, made with src/stills.py. No AI-generated images.
 
+m/light.webp   studio light reflected in the glass, reduced from "Studio Small 09", Poly Haven, CC0 / https://polyhaven.com/a/studio_small_09
+three.js       MIT license, bundled in scene.js / https://threejs.org
+Lenis          MIT license, lenis.min.js / https://github.com/darkroomengineering/lenis
+Vollkorn       SIL Open Font License, via Google Fonts
+
+No longer used on the page (kept in img/). Photos: Unsplash License, https://unsplash.com/license, downloaded 2026-12-21
 hero.jpg    / @oriento            / https://unsplash.com/photos/gy_DN08336U
-leaf.jpg    (not used on the page) / @aniketh_kanukurthi / https://unsplash.com/photos/QaOr6nxikUM
+leaf.jpg    / @aniketh_kanukurthi / https://unsplash.com/photos/QaOr6nxikUM
 dried.jpg   / @stri_khedonia      / https://unsplash.com/photos/xdD-x2Y2SPI
 rolled.jpg  / @aligrapher         / https://unsplash.com/photos/mumpl9-D7Uc
 cup.jpg     / @picoftasty         / https://unsplash.com/photos/ytzQHBzkY9I
 table.jpg   / @oriento            / https://unsplash.com/photos/dPUWgZLsOk8
 cups.jpg    / @oriento            / https://unsplash.com/photos/MCN7xTTeAkw
 teapot.jpg  / @oriento            / https://unsplash.com/photos/9kk22G44kvg
-
-bowl.webp (the white cup in the timer) is cut out of cup.jpg; steam.webp is the steam from hero.jpg. No generated images.
-
-Fonts: Vollkorn (SIL Open Font License, via Google Fonts)
+bowl.webp is cut out of cup.jpg; steam.webp is the steam from hero.jpg.
